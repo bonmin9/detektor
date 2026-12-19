@@ -81,12 +81,5 @@ DETEKTOR_MOCK=1 uvicorn server:app --port 8000
 
 > 이 연구는 과학기술정보통신부와 한국지능정보사회진흥원의 「지능정보산업 인프라 조성」 사업으로 구축된 AI허브 데이터를 활용했습니다.
 
-## 참고 문헌
-
-- Vamvas, J., & Sennrich, R. (2021). Contrastive Conditioning for Assessing Disambiguation in MT. *EMNLP*.
-- Neyman, J., & Pearson, E. S. (1933). On the Problem of the Most Efficient Tests of Statistical Hypotheses. *Phil. Trans. Roy. Soc. A*, 231, 289–337.
-- Dunning, T. (1993). Accurate Methods for the Statistics of Surprise and Coincidence. *Computational Linguistics*, 19(1), 61–74.
-- NLLB Team (2022). No Language Left Behind: Scaling Human-Centered Machine Translation. arXiv:2207.04672.
-
 ---
 2026년 2학기 독일어 데이터처리 PBL 과제
