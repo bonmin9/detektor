@@ -1,0 +1,20 @@
+# AI허브 데이터와 그것으로 만든 파일 (이용약관상 재배포 금지)
+data/
+*.jsonl
+*.xlsx
+*.csv
+
+# 서버 로그 (사용자가 확인한 문장이 기록됨)
+logs/
+server.log
+tunnel.log
+
+# 키
+.env
+
+# 기타
+__pycache__/
+*.pyc
+cloudflared
+.ipynb_checkpoints/
+.DS_Store

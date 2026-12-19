@@ -1,0 +1,57 @@
+.dk-mark {
+  background: #ffe45c;
+  cursor: help;
+}
+.dk-weak {
+  background: #fff3b0;
+  text-decoration: underline dotted #e08a00;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 4px;
+  cursor: help;
+}
+.dk-tip {
+  position: absolute;
+  z-index: 2147483647;
+  max-width: 360px;
+  padding: 10px 12px;
+  background: #ffffff;
+  color: #222222;
+  border: 1px solid #c8d3ea;
+  border-radius: 0;
+  font: 13px/1.5 sans-serif;
+  text-align: left;
+}
+.dk-tip b { color: #0f429d; }
+.dk-tip .dk-row { margin-top: 4px; }
+.dk-tip .dk-muted { color: #777777; font-size: 12px; }
+.dk-tip .dk-chip { margin-left: 4px; padding: 0 3px; font-weight: normal; color: #222222; }
+.dk-banner {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 12px 9px 16px;
+  background: #ffffff;
+  color: #222222;
+  border: 0.5px solid #d1d5db;
+  border-radius: 0;
+  font: 13px/1.4 sans-serif;
+  white-space: nowrap;
+}
+.dk-banner .dk-logo { color: #0f429d; font-weight: bold; }
+.dk-banner button { padding: 0 2px; border: 0; background: none; color: #888888; font: 16px/1 sans-serif; cursor: pointer; }
+.dk-banner .dk-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: #0f429d;
+  animation: dk-fill 10s linear forwards;
+}
+.dk-banner:hover .dk-progress { animation-play-state: paused; } /* 읽는 동안에는 멈춤 */
+@keyframes dk-fill { to { width: 100%; } }

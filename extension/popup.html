@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 300px; margin: 0; padding: 16px; font: 13px/1.5 sans-serif; color: #222; background: #fff; }
+  h1 { margin: 0 0 14px; font-size: 17px; color: #0f429d; }
+
+  /* 토글: 이름 바로 옆에 스위치 */
+  .toggles { display: grid; grid-template-columns: max-content max-content; align-items: center; column-gap: 12px; row-gap: 10px; }
+  .tname { display: flex; align-items: center; gap: 5px; font-weight: bold; font-size: 14px; cursor: pointer; user-select: none; }
+  .tname.off { opacity: .45; }
+  .switch { position: relative; display: inline-block; cursor: pointer; }
+  .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .track { position: relative; display: block; width: 40px; height: 22px; border-radius: 11px; background: #c9ced8; transition: background .2s; }
+  .knob { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .2s; }
+  .switch input:checked + .track { background: #0f429d; }
+  .switch input:checked + .track .knob { transform: translateX(18px); }
+  .switch input:focus-visible + .track { outline: 2px solid #0f429d; outline-offset: 2px; }
+  .switch.off { opacity: .45; }
+
+  /* 물음표 버튼과 설명 창 */
+  .help { width: 16px; height: 16px; padding: 0; border: 1px solid #9aa3b2; border-radius: 50%; background: #fff; color: #6b7280;
+          font: bold 11px/14px sans-serif; text-align: center; cursor: pointer; }
+  .help:hover, .help[aria-expanded="true"] { border-color: #0f429d; color: #0f429d; }
+  .pop { word-break: keep-all; position: absolute; z-index: 10; left: 16px; right: 16px; top: 116px; padding: 12px 14px; background: #fff;
+         border: 1px solid #c8d3ea; border-radius: 0; font-size: 12px; line-height: 1.3; }
+  .pop[hidden] { display: none; }
+  .pop b { color: #0f429d; }
+  .pop p { margin: 2px 0 0; }
+  .pop .legend { display: flex; gap: 12px; margin-top: 6px; }
+  .pop p:first-of-type { margin-top: 0; padding-right: 14px; }
+  .pop .close { position: absolute; top: 6px; right: 8px; border: 0; background: none; color: #888; font-size: 15px; cursor: pointer; }
+
+  #status { min-height: 18px; margin-top: 10px; color: #555; font-size: 12px; white-space: pre-wrap; word-break: break-all; }
+
+  /* 개발용 설정: 실제 서비스에는 없는 영역 */
+  .dev { margin-top: 14px; padding: 10px 12px 12px; border: 1px dashed #b8bfcc; border-radius: 6px; background: #f6f7f9; }
+  .dev-head { display: flex; align-items: center; gap: 6px; color: #6b7280; font-size: 11px; font-weight: bold; letter-spacing: .02em; }
+  .dev-tag { padding: 0 5px; border: 1px solid #b8bfcc; border-radius: 3px; font-size: 10px; }
+  .dev label { display: block; margin-top: 8px; color: #555; font-size: 12px; }
+  .dev input { box-sizing: border-box; width: 100%; margin-top: 2px; padding: 4px 6px; border: 1px solid #cfd5df; border-radius: 4px;
+               background: #fff; font: 12px sans-serif; color: #333; }
+  .dev #server { font-family: monospace; }
+  .dev .btns { display: flex; gap: 6px; margin-top: 10px; }
+  .dev button { flex: 1; padding: 4px; border: 1px solid #b8bfcc; border-radius: 4px; background: #fff; color: #444; font: 12px sans-serif; cursor: pointer; }
+  .dev button:hover { background: #eceff4; }
+</style>
+</head>
+<body>
+  <h1>detektor</h1>
+
+  <div class="toggles">
+    <label class="tname" for="enabled">사용</label>
+    <label class="switch"><input id="enabled" type="checkbox" role="switch" aria-label="사용"><span class="track"><span class="knob"></span></span></label>
+
+    <span class="tname" id="nameFine"><label for="fine">꼼꼼하게</label>
+      <button class="help" id="helpBtn" aria-label="꼼꼼하게 설명" aria-expanded="false" aria-controls="helpPop">?</button></span>
+    <label class="switch" id="switchFine"><input id="fine" type="checkbox" role="switch" aria-label="꼼꼼하게"><span class="track"><span class="knob"></span></span></label>
+  </div>
+
+  <div class="pop" id="helpPop" role="dialog" aria-label="꼼꼼하게" hidden>
+    <button class="close" id="helpClose" aria-label="닫기">×</button>
+    <p>오역일 가능성이 조금이라도 있다면 표시합니다.</p>
+    <p>더 꼼꼼하게 탐지하지만 맞는 번역을 오역으로 잡을 수도 있습니다.</p>
+    <p class="legend"><span style="background:#ffe45c">오역 가능성 높음</span><span style="background:#fff3b0;text-decoration:underline dotted #e08a00;text-decoration-thickness:2.5px;text-underline-offset:4px">오역 가능성 낮음</span></p>
+  </div>
+
+  <div id="status"></div>
+
+  <div class="dev">
+    <div class="dev-head"><span class="dev-tag">개발용</span> 임시 서버 설정 (시험 단계에서만 사용)</div>
+    <label for="server">서버 주소</label>
+    <input id="server" placeholder="https://xxxx.ngrok-free.app">
+    <div class="btns">
+      <button id="save">저장</button>
+      <button id="test">연결 확인</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
